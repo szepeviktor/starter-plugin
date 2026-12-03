@@ -61,5 +61,20 @@ composer dump-autoload --optimize --no-dev
 
 ## Usage
 
-1. Adjust settings ...
+1. Open **Settings / Plugin Name** to try the five Settings API examples:
+   text (title), number (item limit), textarea (message), checkbox (enable feature),
+   and select (light or dark appearance).
 1. Or add a hook `add_filter('project/enable', '__return_true');` to `functions.php`
+
+### Settings API examples
+
+[`src/Settings.php`](src/Settings.php) registers the admin page and Settings API
+hooks through `Plugin::boot()`. WordPress handles the nonce and the
+`manage_options` permission when saving through `options.php`.
+
+The examples are stored in the `plugin_slug_settings` option. Read them with
+`(new Settings())->get()` inside the plugin namespace. Defaults are an empty
+title and message, an item limit of 10, a disabled feature, and light appearance.
+Text fields are sanitized, the limit must be a positive integer, and appearance
+accepts only `light` or `dark`. An unchecked checkbox is saved as `false`.
+These are example values; connect them to your feature when adapting the starter.

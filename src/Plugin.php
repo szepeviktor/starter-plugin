@@ -83,6 +83,7 @@ class Plugin
     public static function boot(): void
     {
         (new Cron())->register();
+        (new Settings())->register();
 
         $classInstance = new ClassName();
         $classInstance->do();
