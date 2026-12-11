@@ -23,9 +23,9 @@ use function is_multisite;
 /**
  * Check plugin requirements.
  */
-class Requirements
+final class Requirements
 {
-    protected bool $met;
+    private bool $met;
 
     /**
      * @return void
@@ -104,7 +104,7 @@ class Requirements
     /**
      * Copy of core's is_plugin_active()
      */
-    protected function isPluginActive(string $plugin): bool
+    private function isPluginActive(string $plugin): bool
     {
         return in_array($plugin, (array)get_option('active_plugins', []), true)
             || $this->isPluginActiveForNetwork($plugin);
@@ -113,7 +113,7 @@ class Requirements
     /**
      * Copy of core's is_plugin_active_for_network()
      */
-    protected function isPluginActiveForNetwork(string $plugin): bool
+    private function isPluginActiveForNetwork(string $plugin): bool
     {
         if (! is_multisite()) {
             return false;

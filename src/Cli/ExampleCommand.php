@@ -17,7 +17,7 @@ use WP_CLI;
 /**
  * Implements WP-CLI example command.
  */
-class ExampleCommand
+final class ExampleCommand
 {
     /**
      * Prints a greeting.

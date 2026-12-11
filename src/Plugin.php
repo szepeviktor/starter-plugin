@@ -23,7 +23,7 @@ use function load_plugin_textdomain;
 /**
  * Plugin functions.
  */
-class Plugin
+final class Plugin
 {
     private function __construct()
     {
