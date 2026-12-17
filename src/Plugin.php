@@ -83,6 +83,7 @@ final class Plugin
     public static function boot(): void
     {
         (new Cron())->register();
+        (new RestApi())->register();
         (new Settings())->register();
 
         $classInstance = new ClassName();

@@ -78,3 +78,9 @@ title and message, an item limit of 10, a disabled feature, and light appearance
 Text fields are sanitized, the limit must be a positive integer, and appearance
 accepts only `light` or `dark`. An unchecked checkbox is saved as `false`.
 These are example values; connect them to your feature when adapting the starter.
+
+### REST API example
+
+[`src/RestApi.php`](src/RestApi.php) registers `GET /wp-json/plugin-slug/v1/example`
+on `rest_api_init`. The endpoint requires the `manage_options` capability. For
+cookie-authenticated requests, send a REST nonce in the `X-WP-Nonce` header.
